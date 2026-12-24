@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신나는 크리스마스 카드</title>
+<meta name="claude:search" content="A fun, upbeat Korean Christmas party card on one screen. A penguin in a Santa hat and a gingerbread cookie dance on a stage under a spinning mirror ball and sweeping colored spotlights, with hopping presents and confetti. A lively Deck the Halls tune plays in the background, and tapping bursts confetti and bells. Also known as a holiday dance party e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e8283c;--card:#fff8ec;--ink:#3a1418;--red:#d7192f;--green:#13985a;--gold:#ffc93c;--b:.44s}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 18px,transparent 18px 36px);color:var(--ink);font:18px/1.6 "Gowun Dodum",sans-serif;overflow-x:clip;display:grid;place-items:center;padding:clamp(16px,4vw,48px)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;width:min(560px,100%);background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(90,0,10,.45),0 0 0 6px var(--gold);cursor:pointer;animation:in .8s cubic-bezier(.3,1.7,.5,1) both}
+.scene{display:block;width:100%;height:auto;aspect-ratio:560/400}
+.text{padding:clamp(18px,4vw,30px) clamp(20px,6vw,44px) clamp(24px,5vw,38px);text-align:center}
+h1{font:400 clamp(34px,8.5vw,50px)/1.05 "Black Han Sans",sans-serif;color:var(--red);margin:0 0 6px}
+h1 span{display:inline-block;animation:jump calc(var(--b)*2) ease-in-out infinite}
+.sub{font:400 clamp(17px,4vw,21px)/1.2 "Black Han Sans",sans-serif;color:var(--green);margin:0 0 16px}
+.to{margin:0 0 6px;font-weight:700;color:#7a3a40}
+.msg{margin:0 auto 16px;max-width:24em}
+.from{margin:0;font:400 22px/1.2 "Black Han Sans",sans-serif;color:var(--red)}
+.hint{margin:14px 0 0;font-size:15px;color:#8b5a5f}
+#mus{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:14px;z-index:3;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:#fff;color:var(--red);font:400 17px/1 "Black Han Sans",sans-serif;box-shadow:0 6px 18px rgba(90,0,10,.35);cursor:pointer}
+#mus:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#mus svg{width:20px;height:20px}
+#mus.on svg{animation:nb var(--b) ease-in-out infinite alternate}
+.bounce{animation:bounce var(--b) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.bounce2{animation:bounce var(--b) ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 100%}
+.flapL{animation:flapL var(--b) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 10%}
+.flapR{animation:flapR var(--b) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 10%}
+.armL{animation:armL var(--b) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 50%}
+.armR{animation:armR var(--b) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}
+.hop{animation:hop calc(var(--b)*2) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.ball{animation:spin 3s linear infinite;transform-box:fill-box;transform-origin:center}
+.beam{animation:sweep 2.6s ease-in-out infinite alternate;transform-origin:280px 0}
+.beam.b2{animation-duration:3.2s;animation-delay:-1s}
+.beam.b3{animation-duration:2.2s;animation-delay:-.5s}
+.blink{animation:blink calc(var(--b)*2) steps(2,jump-none) infinite}
+@keyframes in{0%{transform:scale(.8) rotate(-3deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes jump{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-9px) rotate(-4deg)}}
+@keyframes bounce{0%{transform:translateY(0) scale(1.04,.96)}100%{transform:translateY(-14px) scale(.97,1.03)}}
+@keyframes flapL{0%{transform:rotate(10deg)}100%{transform:rotate(-40deg)}}
+@keyframes flapR{0%{transform:rotate(-10deg)}100%{transform:rotate(40deg)}}
+@keyframes armL{0%{transform:rotate(25deg)}100%{transform:rotate(-35deg)}}
+@keyframes armR{0%{transform:rotate(-25deg)}100%{transform:rotate(35deg)}}
+@keyframes hop{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-12px) rotate(-6deg)}75%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{0%{transform:rotate(-28deg)}100%{transform:rotate(28deg)}}
+@keyframes blink{0%{opacity:1}100%{opacity:.3}}
+@keyframes nb{0%{transform:scale(1)}100%{transform:scale(1.25) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){main,h1 span,.bounce,.bounce2,.flapL,.flapR,.armL,.armR,.hop,.ball,.beam,.blink,#mus.on svg{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="미러볼 아래 무대에서 산타 모자를 쓴 펭귄과 진저브레드 쿠키가 춤추는 크리스마스 파티">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a0f24"/><stop offset="1" stop-color="#8e1730"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf4d"/><stop offset="1" stop-color="#f29a1f"/></linearGradient>
+      <radialGradient id="mb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa7b8"/></radialGradient>
+      <linearGradient id="cookie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d98a4b"/><stop offset="1" stop-color="#a95a26"/></linearGradient>
+      <pattern id="tiles" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#cfd7e2"/><rect width="13" height="13" fill="#fff"/><rect x="14" y="14" width="13" height="13" fill="#eef2f7"/></pattern>
+    </defs>
+    <rect width="560" height="400" fill="url(#wall)"/>
+    <!-- garland lights -->
+    <path d="M0 22 Q70 52 140 22 T280 22 T420 22 T560 22" stroke="#1d6b3f" stroke-width="5" fill="none"/>
+    <g id="bulbs"></g>
+    <!-- spotlights -->
+    <g opacity=".32">
+      <path class="beam" d="M280 0 L200 330 L360 330Z" fill="#ffe066"/>
+      <path class="beam b2" d="M280 0 L170 330 L300 330Z" fill="#5fe0ff"/>
+      <path class="beam b3" d="M280 0 L260 330 L400 330Z" fill="#ff6fae"/>
+    </g>
+    <!-- mirror ball -->
+    <line x1="280" y1="0" x2="280" y2="40" stroke="#ddd" stroke-width="2"/>
+    <circle cx="280" cy="64" r="26" fill="url(#mb)"/>
+    <g class="ball"><circle cx="280" cy="64" r="26" fill="url(#tiles)" opacity=".55"/></g>
+    <circle cx="271" cy="55" r="5" fill="#fff" opacity=".9"/>
+    <!-- sparkles -->
+    <g fill="#fff">
+      <path class="blink" d="M90 110 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+      <path class="blink" style="animation-delay:.2s" d="M470 96 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+      <path class="blink" style="animation-delay:.4s" d="M400 170 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+      <path class="blink" style="animation-delay:.1s" d="M150 180 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+    </g>
+    <!-- stage floor -->
+    <path d="M0 312 H560 V400 H0Z" fill="url(#floor)"/>
+    <path d="M0 312 H560" stroke="#fff3c4" stroke-width="4"/>
+    <g stroke="#e58a12" stroke-width="2" opacity=".6"><path d="M80 312 L20 400 M200 312 L170 400 M360 312 L390 400 M480 312 L540 400"/></g>
+    <ellipse cx="190" cy="330" rx="52" ry="8" fill="#c86f10" opacity=".55"/>
+    <ellipse cx="370" cy="330" rx="52" ry="8" fill="#c86f10" opacity=".55"/>
+
+    <!-- small tree -->
+    <g>
+      <rect x="40" y="296" width="12" height="18" fill="#7a4a2a"/>
+      <path d="M46 196 L14 260 H30 L6 300 H86 L62 260 H78Z" fill="#13985a"/>
+      <circle class="blink" cx="38" cy="250" r="5" fill="#ffc93c"/><circle class="blink" style="animation-delay:.3s" cx="58" cy="270" r="5" fill="#5fe0ff"/><circle class="blink" style="animation-delay:.15s" cx="32" cy="288" r="5" fill="#ff6fae"/><circle class="blink" style="animation-delay:.45s" cx="62" cy="290" r="5" fill="#fff"/>
+      <path d="M46 182 l5 10 11 1 -8 7 2 11 -10 -6 -10 6 2 -11 -8 -7 11 -1z" fill="#ffc93c"/>
+    </g>
+
+    <!-- penguin -->
+    <g class="bounce">
+      <g class="flapL"><path d="M150 262 q-22 12 -26 38 q16 -6 28 -22z" fill="#1e2433"/></g>
+      <g class="flapR"><path d="M230 262 q22 12 26 38 q-16 -6 -28 -22z" fill="#1e2433"/></g>
+      <ellipse cx="190" cy="270" rx="44" ry="56" fill="#1e2433"/>
+      <ellipse cx="190" cy="284" rx="30" ry="40" fill="#fff"/>
+      <ellipse cx="174" cy="328" rx="14" ry="6" fill="#ff9a2e"/><ellipse cx="206" cy="328" rx="14" ry="6" fill="#ff9a2e"/>
+      <circle cx="176" cy="240" r="6" fill="#fff"/><circle cx="204" cy="240" r="6" fill="#fff"/>
+      <circle cx="177" cy="241" r="3.2" fill="#1e2433"/><circle cx="205" cy="241" r="3.2" fill="#1e2433"/>
+      <path d="M182 252 h16 l-8 10z" fill="#ff9a2e"/>
+      <ellipse cx="166" cy="256" rx="6" ry="4" fill="#ff9bb3" opacity=".8"/><ellipse cx="214" cy="256" rx="6" ry="4" fill="#ff9bb3" opacity=".8"/>
+      <!-- santa hat -->
+      <path d="M154 226 Q170 176 212 186 Q232 196 236 222Z" fill="#d7192f"/>
+      <rect x="150" y="218" width="82" height="14" rx="7" fill="#fff"/>
+      <circle cx="238" cy="222" r="9" fill="#fff"/>
+      <!-- bow tie -->
+      <path d="M190 268 l-14 -7 v14z M190 268 l14 -7 v14z" fill="#13985a"/><circle cx="190" cy="268" r="3.5" fill="#0d6e40"/>
+    </g>
+
+    <!-- gingerbread -->
+    <g class="bounce2">
+      <g class="armL"><rect x="318" y="246" width="34" height="20" rx="10" fill="url(#cookie)"/><path d="M324 252 q4 4 0 8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+      <g class="armR"><rect x="388" y="246" width="34" height="20" rx="10" fill="url(#cookie)"/><path d="M416 252 q-4 4 0 8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+      <rect x="344" y="282" width="20" height="46" rx="10" fill="url(#cookie)"/>
+      <rect x="376" y="282" width="20" height="46" rx="10" fill="url(#cookie)"/>
+      <rect x="342" y="238" width="56" height="64" rx="24" fill="url(#cookie)"/>
+      <circle cx="370" cy="214" r="30" fill="url(#cookie)"/>
+      <path d="M350 322 q4 -4 8 0 M382 322 q4 -4 8 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="360" cy="208" r="4" fill="#3a1d10"/><circle cx="380" cy="208" r="4" fill="#3a1d10"/>
+      <path d="M358 222 q12 10 24 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="352" cy="218" r="4" fill="#ff7a9a" opacity=".7"/><circle cx="388" cy="218" r="4" fill="#ff7a9a" opacity=".7"/>
+      <circle cx="370" cy="258" r="5" fill="#d7192f"/><circle cx="370" cy="276" r="5" fill="#13985a"/>
+      <path d="M350 246 q20 8 40 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="4 4"/>
+    </g>
+
+    <!-- presents -->
+    <g class="hop">
+      <rect x="452" y="282" width="50" height="40" rx="5" fill="#13985a"/><rect x="472" y="282" width="10" height="40" fill="#ffc93c"/>
+      <rect x="448" y="274" width="58" height="12" rx="4" fill="#0f7f4a"/><rect x="472" y="274" width="10" height="12" fill="#ffc93c"/>
+      <ellipse cx="468" cy="270" rx="11" ry="6" fill="#ffc93c"/><ellipse cx="486" cy="270" rx="11" ry="6" fill="#ffc93c"/>
+    </g>
+    <g class="hop" style="animation-delay:calc(var(--b)*-1)">
+      <rect x="504" y="298" width="38" height="26" rx="5" fill="#5fe0ff"/><rect x="519" y="298" width="8" height="26" fill="#fff"/>
+      <rect x="501" y="292" width="44" height="9" rx="3" fill="#3cc6ea"/><rect x="519" y="292" width="8" height="9" fill="#fff"/>
+    </g>
+    <g class="hop" style="animation-delay:calc(var(--b)*-.5)">
+      <rect x="100" y="300" width="34" height="24" rx="5" fill="#ff6fae"/><rect x="113" y="300" width="8" height="24" fill="#fff"/>
+      <rect x="97" y="294" width="40" height="9" rx="3" fill="#f04f97"/><rect x="113" y="294" width="8" height="9" fill="#fff"/>
+    </g>
+  </svg>
+
+  <section class="text">
+    <h1 id="t">신나는 크리스마스!</h1>
+    <p class="sub">Let's party, Merry Christmas</p>
+    <p class="to">소중한 당신께</p>
+    <p class="msg">오늘은 다 같이 신나게 노래하고 춤춰요!<br>웃음 가득한 크리스마스 보내시고,<br>새해에도 즐거운 일만 팡팡 터지길!</p>
+    <p class="from">완수 드림</p>
+    <p class="hint">화면을 톡톡 누르면 축하 폭죽이 터져요</p>
+  </section>
+</main>
+<button id="mus" type="button" aria-pressed="true" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.8V5l12-2v12.5a3 3 0 1 1-2-2.8V7.3L9 8.8z" fill="currentColor"/></svg><span>음악 끄기</span></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // garland bulbs
+  const bc=['#ffc93c','#5fe0ff','#ff6fae','#ffffff','#7dff9a'];
+  const bulbs=[];for(let x=20;x<560;x+=35){const t=(x%140)/140;const y=22+Math.sin(t*Math.PI)*28;bulbs.push(`<circle class="blink" cx="${x}" cy="${(y+6).toFixed(1)}" r="6" fill="${bc[bulbs.length%5]}" style="animation-delay:${(bulbs.length%3)*0.15}s"/>`);}
+  document.getElementById('bulbs').innerHTML=bulbs.join('');
+  // bouncing title letters
+  const t=document.getElementById('t');
+  t.innerHTML=[...t.textContent].map((c,i)=>c===' '?' ':`<span style="animation-delay:${i*0.08}s">${c}</span>`).join('');
+
+  // confetti
+  const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+  let W=0,H=0;const P=[];
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);};
+  const cols=['#ffc93c','#13985a','#ffffff','#5fe0ff','#ff6fae','#d7192f'];
+  const burst=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*6+3;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,w:Math.random()*8+5,h:Math.random()*5+3,r:Math.random()*6,vr:Math.random()*.3-.15,c:cols[i%cols.length],life:1});}};
+  const rain=()=>{for(let i=0;i<3;i++)P.push({x:Math.random()*W,y:-10,vx:Math.random()-.5,vy:Math.random()*1.5+1,w:Math.random()*7+4,h:Math.random()*4+3,r:Math.random()*6,vr:Math.random()*.2-.1,c:cols[Math.floor(Math.random()*cols.length)],life:1,rain:1});};
+  let fr=0;
+  const tick=()=>{cx.clearRect(0,0,W,H);if(++fr%6===0&&P.length<220)rain();
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      if(p.rain){p.x+=Math.sin(p.y/30)*.6;if(p.y>H+20){P.splice(i,1);continue;}}else{p.vy+=.18;p.vx*=.99;p.life-=.01;if(p.life<=0||p.y>H+20){P.splice(i,1);continue;}}
+      cx.save();cx.globalAlpha=p.rain?.85:Math.max(p.life,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));cx.restore();}
+    requestAnimationFrame(tick);};
+  if(!reduce){const ro=new ResizeObserver(size);ro.observe(document.body);size();tick();
+    setTimeout(()=>{const r=document.querySelector('main').getBoundingClientRect();burst(r.left+r.width*.3,r.top+r.height*.3,40);burst(r.left+r.width*.7,r.top+r.height*.3,40);},600);}
+
+  // Deck the Halls (traditional, public domain), upbeat arrangement with Web Audio
+  const N={B3:246.94,C4:261.63,D4:293.66,E4:329.63,F4:349.23,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,C3:130.81,F3:174.61,G3:196,A3:220};
+  const L1=[['G4',1.5],['F4',.5],['E4',1],['D4',1],['C4',1],['D4',1],['E4',1],['C4',1]];
+  const FA=[['D4',.5],['E4',.5],['F4',.5],['D4',.5],['E4',1.5],['D4',.5],['C4',1],['B3',1],['C4',2]];
+  const L3=[['D4',1.5],['E4',.5],['F4',1],['D4',1],['E4',1.5],['F4',.5],['G4',1],['D4',1]];
+  const FA2=[['E4',.5],['Fs4',.5],['G4',1],['E4',.5],['Fs4',.5],['G4',1],['A4',.5],['B4',.5],['C5',.5],['B4',.5],['A4',1],['G4',1]];
+  const FA3=[['A4',.5],['A4',.5],['A4',.5],['A4',.5],['G4',1.5],['F4',.5],['E4',1],['D4',1],['C4',2]];
+  const MEL=[...L1,...FA,...L1,...FA,...L3,...FA2,...L1,...FA3];
+  const BASS=['C3','G3','C3','C3','C3','G3','C3','C3','G3','G3','G3','G3','C3','F3','G3','C3'];
+  const BEAT=0.22,LEN=64;
+  let ac=null,master=null,noise=null,playing=false,timer=null,next=0;
+  const tone=(f,t,d,v,type)=>{const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.value=f;
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.008);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.05);};
+  const lead=(f,t,d)=>{tone(f,t,Math.max(d,.18)*1.1,.16,'square');tone(f*2,t,.25,.05,'triangle');};
+  const kick=t=>{const o=ac.createOscillator(),e=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+    e.gain.setValueAtTime(.5,t);e.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(e).connect(master);o.start(t);o.stop(t+.2);};
+  const hit=(t,freq,v,d)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),e=ac.createGain();s.buffer=noise;f.type='highpass';f.frequency.value=freq;
+    e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(e).connect(master);s.start(t);s.stop(t+d+.02);};
+  const loop=t0=>{let t=t0;for(const [n,b] of MEL){lead(N[n],t,b*BEAT);t+=b*BEAT;}
+    for(let i=0;i<LEN;i++){const tt=t0+i*BEAT;if(i%2===0)kick(tt);else hit(tt,1800,.14,.12);hit(tt+BEAT/2,7000,.05,.05);
+      if(i%4===0){const bn=N[BASS[i/4]];tone(bn,tt,BEAT*1.8,.2,'triangle');tone(bn*1.5,tt+BEAT*2,BEAT*1.6,.12,'triangle');}}};
+  const pump=()=>{while(next<ac.currentTime+1.5){loop(next);next+=LEN*BEAT;}};
+  const mb=document.getElementById('mus'),ml=mb.querySelector('span');
+  const setUI=()=>{mb.classList.toggle('on',playing);mb.setAttribute('aria-pressed',String(playing));ml.textContent=playing?'음악 끄기':'음악 켜기';};
+  const resume=()=>{const r=ac.resume();if(r&&r.catch)r.catch(()=>{});};
+  const start=()=>{try{
+      if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();noise=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+      master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);resume();
+      next=ac.currentTime+.1;pump();timer=setInterval(pump,400);playing=true;setUI();}catch(err){playing=false;setUI();}};
+  const stop=()=>{playing=false;clearInterval(timer);if(ac&&master){const m=master;m.gain.setValueAtTime(m.gain.value,ac.currentTime);m.gain.linearRampToValueAtTime(0,ac.currentTime+.15);setTimeout(()=>{try{m.disconnect();}catch(e){}},300);master=null;}setUI();};
+  const bell=(x)=>{if(!ac||!master||ac.state!=='running')return;const t=ac.currentTime;[1046.5,1318.5,1568].forEach((f,i)=>tone(f*(1+x*.2),t+i*.06,.5,.07,'sine'));};
+  mb.addEventListener('click',e=>{e.stopPropagation();playing?stop():start();});
+  mb.addEventListener('pointerdown',e=>e.stopPropagation());
+  // music on by default; browsers hold the sound until the first tap or key press
+  start();
+  const unlock=()=>{if(playing&&ac&&ac.state!=='running')resume();};
+  for(const ev of ['pointerdown','touchstart','keydown','click'])addEventListener(ev,unlock,true);
+  addEventListener('pointerdown',e=>{if(!reduce)burst(e.clientX,e.clientY,30);if(playing)bell(e.clientX/(W||1));});
+}
+</script>
+</body>
+</html>
