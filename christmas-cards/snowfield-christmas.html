@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영인의 크리스마스 카드</title>
+<meta name="claude:search" content="A beautiful Korean Christmas greeting card with a white snowfield. Santa in his sleigh, pulled by two galloping reindeer, glides across a pale winter sky above rolling snow hills, pine trees and a small cabin while snow falls. A sleigh-bell Jingle Bells tune starts as the card opens from an envelope, and tapping scatters sparkles. Also known as a holiday sleigh ride e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Great+Vibes&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dbe9f4;--card:#ffffff;--ink:#22303c;--soft:#5d6b78;--red:#c8102e;--blue:#2d5f8a;--gold:#d9a531}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#b9d3e8,#eef5fb 60%,#ffffff);color:var(--ink);font:17px/1.7 "Gowun Dodum",sans-serif;overflow-x:clip;display:grid;place-items:center;padding:clamp(16px,4vw,48px)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;width:min(560px,100%);background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(40,70,100,.3);cursor:pointer}
+.scene{display:block;width:100%;height:auto;aspect-ratio:560/400}
+.text{padding:clamp(20px,4vw,30px) clamp(20px,6vw,48px) clamp(28px,6vw,44px);text-align:center}
+.script{font:400 clamp(42px,10vw,60px)/1 "Great Vibes",cursive;color:var(--red);margin:0 0 4px}
+h1{font:800 clamp(26px,6vw,34px)/1.15 "Nanum Myeongjo",serif;color:var(--blue);margin:0 0 18px}
+.to{margin:0 0 8px;color:var(--soft)}
+.msg{margin:0 auto 20px;max-width:24em}
+.from{margin:0;font:700 22px/1.2 "Nanum Myeongjo",serif;color:var(--red)}
+.hint{margin:14px 0 0;font-size:14px;color:#8a97a3}
+#mus{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:14px;z-index:3;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:#fff;color:var(--red);font:700 16px/1 "Gowun Dodum",sans-serif;box-shadow:0 6px 18px rgba(40,70,100,.3);cursor:pointer}
+#mus:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#mus svg{width:20px;height:20px}
+#mus.on svg{animation:nb 1.2s ease-in-out infinite alternate}
+#env{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:linear-gradient(#9fc2de,#e6f0f8);cursor:pointer;transition:opacity .7s ease,visibility .7s}
+#env.gone{opacity:0;visibility:hidden}
+#env .box{display:grid;justify-items:center;gap:22px;text-align:center;color:#22303c}
+#env svg{width:min(300px,72vw);height:auto;filter:drop-shadow(0 18px 30px rgba(40,70,100,.35))}
+#env .flap{transition:transform .6s ease}
+#env.open .flap{transform:scaleY(-1)}
+#env b{font:700 20px/1.3 "Gowun Dodum",sans-serif;display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(120,0,20,.3);animation:pulse 1.6s ease-in-out infinite}
+#env small{font:15px/1.4 "Gowun Dodum",sans-serif;color:#40525f}
+.sleigh{animation:fly 11s linear infinite}
+.bob{animation:bob .5s ease-in-out infinite alternate}
+.legA{animation:legA .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.legB{animation:legB .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.wave{animation:wave .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}
+.smoke{animation:smoke 4s ease-out infinite}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(-260px,40px)}50%{transform:translate(260px,-10px)}100%{transform:translate(780px,30px)}}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+@keyframes legA{0%{transform:rotate(-28deg)}100%{transform:rotate(28deg)}}
+@keyframes legB{0%{transform:rotate(28deg)}100%{transform:rotate(-28deg)}}
+@keyframes wave{0%{transform:rotate(-10deg)}100%{transform:rotate(25deg)}}
+@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:.8}100%{transform:translate(-14px,-40px) scale(1.6);opacity:0}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes nb{0%{transform:scale(1)}100%{transform:scale(1.2) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.sleigh{animation:none;transform:translate(260px,0)}.bob,.legA,.legB,.wave,.smoke,.tw,#env b,#mus.on svg{animation:none}#fx{display:none}}
+</style>
+</head>
+<body>
+<div id="env" role="button" tabindex="0" aria-label="카드 열기">
+  <div class="box">
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <rect x="10" y="40" width="280" height="150" rx="10" fill="#ffffff"/>
+      <path d="M10 186 L150 100 L290 186" fill="#eef4fa"/>
+      <path class="flap" d="M10 44 L150 130 L290 44 Z" fill="#e3edf6" style="transform-box:view-box;transform-origin:150px 44px"/>
+      <circle cx="150" cy="128" r="22" fill="#c8102e"/>
+      <g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M150 114 v28 M138 121 l24 14 M162 121 l-24 14"/></g>
+    </svg>
+    <b>카드 열기</b>
+    <small>영인 님이 보낸 크리스마스 카드가 도착했어요</small>
+  </div>
+</div>
+<main>
+  <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="하얀 설원 위 하늘을 산타의 썰매와 순록이 달리는 겨울 풍경">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb8da"/><stop offset=".7" stop-color="#d6e6f3"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f7fc"/><stop offset="1" stop-color="#cfe0ee"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4eef7"/></linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fff8e6"/><stop offset=".5" stop-color="#fff1c9" stop-opacity=".7"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></radialGradient>
+      <linearGradient id="deer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8703f"/><stop offset="1" stop-color="#7d4c26"/></linearGradient>
+    </defs>
+    <rect width="560" height="400" fill="url(#sky)"/>
+    <circle cx="440" cy="96" r="80" fill="url(#sun)"/>
+    <circle cx="440" cy="96" r="24" fill="#fffaf0"/>
+    <!-- far mountains -->
+    <path d="M0 230 L70 170 L120 205 L190 140 L260 210 L330 160 L400 215 L470 150 L560 220 V300 H0Z" fill="#c4d8ea"/>
+    <path d="M190 140 L172 160 L184 158 L190 166 L198 156 L208 158Z M470 150 L452 170 L464 168 L470 176 L478 166 L488 168Z" fill="#fff"/>
+
+    <!-- sleigh team -->
+    <g class="sleigh">
+      <g class="bob">
+        <!-- reins -->
+        <path d="M120 118 Q80 108 52 112 M120 118 Q100 110 92 114" stroke="#7a1520" stroke-width="2" fill="none"/>
+        <!-- back reindeer -->
+        <g transform="translate(66 104)">
+          <rect class="legA" x="-12" y="10" width="4" height="18" rx="2" fill="#6d4020"/>
+          <rect class="legB" x="10" y="10" width="4" height="18" rx="2" fill="#6d4020"/>
+          <ellipse cx="0" cy="6" rx="20" ry="10" fill="url(#deer)"/>
+          <ellipse cx="2" cy="10" rx="12" ry="4" fill="#d9b48a"/>
+          <rect class="legB" x="-16" y="10" width="4" height="18" rx="2" fill="#7d4c26"/>
+          <rect class="legA" x="6" y="10" width="4" height="18" rx="2" fill="#7d4c26"/>
+          <path d="M-18 2 q-6 -4 -8 2" stroke="#7d4c26" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M14 0 Q20 -10 22 -14" stroke="#8d5a2e" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <ellipse cx="28" cy="-16" rx="9" ry="6" fill="url(#deer)"/>
+          <circle cx="36" cy="-15" r="2.4" fill="#3a2010"/>
+          <circle cx="28" cy="-18" r="1.4" fill="#1d1208"/>
+          <path d="M24 -21 q-2 -10 -8 -14 M22 -28 l-6 -2 M26 -21 q2 -10 8 -14 M30 -30 l5 -3" stroke="#d9c3a0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <rect x="-6" y="-2" width="14" height="5" rx="2" fill="#c8102e"/><circle cx="8" cy="3" r="2.6" fill="#d9a531"/>
+        </g>
+        <!-- front reindeer -->
+        <g transform="translate(24 110)">
+          <rect class="legB" x="-12" y="10" width="4" height="18" rx="2" fill="#6d4020"/>
+          <rect class="legA" x="10" y="10" width="4" height="18" rx="2" fill="#6d4020"/>
+          <ellipse cx="0" cy="6" rx="20" ry="10" fill="url(#deer)"/>
+          <ellipse cx="2" cy="10" rx="12" ry="4" fill="#d9b48a"/>
+          <rect class="legA" x="-16" y="10" width="4" height="18" rx="2" fill="#7d4c26"/>
+          <rect class="legB" x="6" y="10" width="4" height="18" rx="2" fill="#7d4c26"/>
+          <path d="M-18 2 q-6 -4 -8 2" stroke="#7d4c26" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M14 0 Q20 -10 22 -14" stroke="#8d5a2e" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <ellipse cx="28" cy="-16" rx="9" ry="6" fill="url(#deer)"/>
+          <circle cx="36" cy="-15" r="2.4" fill="#3a2010"/>
+          <circle cx="28" cy="-18" r="1.4" fill="#1d1208"/>
+          <path d="M24 -21 q-2 -10 -8 -14 M22 -28 l-6 -2 M26 -21 q2 -10 8 -14 M30 -30 l5 -3" stroke="#d9c3a0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <rect x="-6" y="-2" width="14" height="5" rx="2" fill="#c8102e"/><circle cx="8" cy="3" r="2.6" fill="#d9a531"/>
+        </g>
+        <!-- sleigh -->
+        <g transform="translate(118 96)">
+          <path d="M-6 44 Q-12 50 -4 54 H74 Q86 54 88 42" stroke="#d9a531" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M8 44 v10 M60 44 v10" stroke="#d9a531" stroke-width="3"/>
+          <path d="M0 16 Q2 44 14 44 H70 Q84 44 86 22 Q88 6 76 4 Q72 18 60 22 H10 Q2 22 0 16Z" fill="#c8102e"/>
+          <path d="M10 30 H66" stroke="#d9a531" stroke-width="2.5"/>
+          <!-- sack -->
+          <path d="M60 18 Q56 -6 70 -10 Q86 -8 82 16Z" fill="#7a5a3a"/>
+          <path d="M64 -6 Q70 -14 76 -8" stroke="#5a3e22" stroke-width="2.5" fill="none"/>
+          <!-- santa -->
+          <ellipse cx="34" cy="14" rx="18" ry="16" fill="#c8102e"/>
+          <rect x="18" y="14" width="32" height="5" fill="#fff"/>
+          <circle cx="34" cy="-6" r="10" fill="#f5c9a8"/>
+          <path d="M22 -4 Q24 16 34 18 Q44 16 46 -4 Q40 2 34 2 Q28 2 22 -4Z" fill="#fff"/>
+          <circle cx="30" cy="-8" r="1.5" fill="#22303c"/><circle cx="38" cy="-8" r="1.5" fill="#22303c"/>
+          <circle cx="34" cy="-3" r="2.6" fill="#e8a08a"/>
+          <path d="M24 -12 Q26 -30 46 -28 Q52 -24 52 -18 Q44 -22 44 -12Z" fill="#c8102e"/>
+          <rect x="22" y="-15" width="24" height="5" rx="2.5" fill="#fff"/>
+          <circle cx="53" cy="-17" r="4" fill="#fff"/>
+          <g class="wave"><path d="M18 6 Q8 -2 6 -14" stroke="#c8102e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="6" cy="-16" r="4.5" fill="#fff"/></g>
+        </g>
+      </g>
+      <!-- sparkle trail -->
+      <g fill="#fff8d6">
+        <circle class="tw" cx="214" cy="150" r="2.4"/><circle class="tw" style="animation-delay:.3s" cx="232" cy="144" r="1.8"/><circle class="tw" style="animation-delay:.6s" cx="250" cy="152" r="2"/><circle class="tw" style="animation-delay:.9s" cx="270" cy="146" r="1.6"/>
+      </g>
+    </g>
+
+    <!-- mid hills -->
+    <path d="M0 262 C90 236 170 246 250 262 S420 236 560 252 V400 H0Z" fill="url(#h1)"/>
+    <!-- pines -->
+    <g id="pines"></g>
+    <!-- cabin -->
+    <g>
+      <rect x="400" y="262" width="70" height="44" fill="#8a4b32"/>
+      <path d="M392 266 L435 232 L478 266Z" fill="#fff"/>
+      <path d="M392 266 L435 232 L435 240 L400 268Z" fill="#e6eef6"/>
+      <rect x="412" y="276" width="16" height="14" rx="2" fill="#ffcf6b"/>
+      <rect x="444" y="280" width="14" height="26" rx="2" fill="#5a2c1c"/>
+      <rect x="452" y="226" width="9" height="20" fill="#6b3524"/>
+      <circle class="smoke" cx="456" cy="222" r="6" fill="#fff"/>
+      <circle class="smoke" style="animation-delay:-2s" cx="456" cy="222" r="6" fill="#fff"/>
+    </g>
+    <!-- near snowfield -->
+    <path d="M0 312 C120 290 260 302 340 312 S480 296 560 306 V400 H0Z" fill="url(#h2)"/>
+    <path d="M0 352 C160 338 360 350 560 340 V400 H0Z" fill="#ffffff"/>
+    <g fill="#d5e3ef" opacity=".8"><ellipse cx="120" cy="346" rx="60" ry="5"/><ellipse cx="400" cy="358" rx="80" ry="5"/></g>
+    <!-- snowman -->
+    <g>
+      <circle cx="96" cy="330" r="20" fill="#fff" stroke="#dce8f2"/>
+      <circle cx="96" cy="300" r="14" fill="#fff" stroke="#dce8f2"/>
+      <circle cx="91" cy="297" r="1.8" fill="#22303c"/><circle cx="101" cy="297" r="1.8" fill="#22303c"/>
+      <path d="M96 301 l10 3 -10 2z" fill="#f08a2c"/>
+      <path d="M82 308 q14 8 28 0 l1 6 q-15 8 -30 0z" fill="#c8102e"/>
+      <rect x="86" y="280" width="20" height="10" fill="#22303c"/><rect x="82" y="288" width="28" height="4" fill="#22303c"/>
+    </g>
+  </svg>
+
+  <section class="text">
+    <p class="script">Merry Christmas</p>
+    <h1>메리 크리스마스</h1>
+    <p class="to">소중한 당신께</p>
+    <p class="msg">하얀 눈이 소복이 쌓인 크리스마스예요.<br>산타의 썰매처럼 기쁜 소식이 찾아가길,<br>새해에도 따뜻하고 행복한 날들만<br>가득하길 바랄게요.</p>
+    <p class="from">영인 드림</p>
+    <p class="hint">카드를 누르면 반짝이는 눈꽃이 흩날려요</p>
+  </section>
+</main>
+<button id="mus" type="button" aria-pressed="true" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.8V5l12-2v12.5a3 3 0 1 1-2-2.8V7.3L9 8.8z" fill="currentColor"/></svg><span>음악 끄기</span></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // pine trees
+  const pines=[[30,272,1],[60,282,.8],[160,270,.9],[190,280,1.1],[300,276,.85],[340,270,1],[510,268,1],[540,278,.8]];
+  document.getElementById('pines').innerHTML=pines.map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="0" width="6" height="12" fill="#6b4a2e"/><path d="M0 -58 L-18 -24 H-8 L-24 4 H24 L8 -24 H18Z" fill="#2c6b4e"/><path d="M0 -58 L-8 -42 Q0 -38 8 -42Z M-8 -24 L-14 -14 Q0 -8 14 -14 L8 -24 Q0 -20 -8 -24Z M-24 4 L-18 -4 Q0 2 18 -4 L24 4Z" fill="#fff"/></g>`).join('');
+
+  // snow + sparkles
+  const cv=document.getElementById('fx'),c=cv.getContext('2d');let W=0,H=0;const S=[],P=[];
+  const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:-10,r:Math.random()*2.8+1,s:Math.random()*.6+.3,w:Math.random()*6.28});
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(150,W*H/9000));while(S.length<n)S.push(mk(true));S.length=n;};
+  const flake=(x,y,s,col)=>{c.strokeStyle=col;c.lineWidth=1.6;c.beginPath();for(let i=0;i<3;i++){const a=i*Math.PI/3;c.moveTo(x-Math.cos(a)*s,y-Math.sin(a)*s);c.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s);}c.stroke();};
+  const burst=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*4+1.5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,s:Math.random()*6+4,life:1,col:i%3?'#7fb2db':'#d9a531'});}};
+  const tick=()=>{c.clearRect(0,0,W,H);
+    for(const f of S){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.5;if(f.y>H+10)Object.assign(f,mk(false));c.globalAlpha=.9;c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fillStyle='#ffffff';c.fill();c.strokeStyle='rgba(120,160,200,.35)';c.lineWidth=.6;c.stroke();}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.life-=.012;if(p.life<=0){P.splice(i,1);continue;}c.globalAlpha=p.life;flake(p.x,p.y,p.s*p.life+2,p.col);}
+    requestAnimationFrame(tick);};
+  if(!reduce){const ro=new ResizeObserver(size);ro.observe(document.body);size();tick();}
+
+  // Jingle Bells chorus (public domain, 1857), sleigh-ride arrangement
+  const N={C3:130.81,D3:146.83,F3:174.61,G3:196,A3:220,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440};
+  const A=[['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4]];
+  const B1=[['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',1],['E4',.5],['E4',.5],['E4',1],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2]];
+  const B2=[['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',1],['E4',.5],['E4',.5],['G4',1],['G4',1],['F4',1],['D4',1],['C4',4]];
+  const MEL=[...A,...B1,...A,...B2];
+  const BASS=['C3','C3','C3','C3','F3','C3','D3','G3','C3','C3','C3','C3','F3','C3','G3','C3'];
+  const BEAT=.36,LEN=64;
+  let ac=null,master=null,noise=null,playing=false,timer=null,next=0;
+  const tone=(f,t,d,v,type)=>{const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.value=f;
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.008);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.05);};
+  const bell=(f,t,d)=>{tone(f,t,Math.max(d,.3)*1.5,.18,'triangle');tone(f*2,t,.5,.06,'sine');tone(f*3.01,t,.25,.025,'sine');};
+  const jingle=(t,v)=>{const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),e=ac.createGain();s.buffer=noise;fl.type='bandpass';fl.frequency.value=7500;fl.Q.value=1.2;
+    e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0001,t+.14);s.connect(fl).connect(e).connect(master);s.start(t);s.stop(t+.16);};
+  const loop=t0=>{let t=t0;for(const [n,b] of MEL){bell(N[n],t,b*BEAT);t+=b*BEAT;}
+    for(let i=0;i<LEN;i++){const tt=t0+i*BEAT;jingle(tt,i%2?.05:.09);jingle(tt+BEAT/2,.035);
+      if(i%2===0){const bn=N[BASS[Math.floor(i/4)]];tone(i%4===0?bn:bn*1.5,tt,BEAT*1.5,.16,'sine');}}};
+  const pump=()=>{while(next<ac.currentTime+1.5){loop(next);next+=LEN*BEAT;}};
+  const mb=document.getElementById('mus'),ml=mb.querySelector('span');
+  const setUI=()=>{mb.classList.toggle('on',playing);mb.setAttribute('aria-pressed',String(playing));ml.textContent=playing?'음악 끄기':'음악 켜기';};
+  const resume=()=>{const p=ac.resume();if(p&&p.catch)p.catch(()=>{});};
+  const start=()=>{try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();noise=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+      master=ac.createGain();master.gain.value=.6;master.connect(ac.destination);resume();
+      next=ac.currentTime+.1;pump();timer=setInterval(pump,500);playing=true;setUI();}catch(err){playing=false;setUI();}};
+  const stop=()=>{playing=false;clearInterval(timer);if(ac&&master){const m=master;m.gain.setValueAtTime(m.gain.value,ac.currentTime);m.gain.linearRampToValueAtTime(0,ac.currentTime+.2);setTimeout(()=>{try{m.disconnect();}catch(e){}},400);master=null;}setUI();};
+  const chime=()=>{if(!ac||!master||ac.state!=='running')return;const t=ac.currentTime;[1174.66,1567.98,2093].forEach((f,i)=>tone(f,t+i*.06,.5,.06,'sine'));jingle(t,.08);};
+  mb.addEventListener('click',e=>{e.stopPropagation();playing?stop():start();});
+  mb.addEventListener('pointerdown',e=>e.stopPropagation());
+
+  // music starts as the page loads; if the browser blocks sound until a tap,
+  // the envelope stays up so that opening the card is that tap
+  const env=document.getElementById('env');
+  let opened=false;
+  const openCard=()=>{if(opened)return;opened=true;if(playing&&ac&&ac.state!=='running')resume();if(!playing)start();
+    env.classList.add('open');setTimeout(()=>env.classList.add('gone'),reduce?0:450);
+    if(!reduce)setTimeout(()=>{const b=document.querySelector('main').getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height*.3,50);},500);};
+  start();
+  const check=n=>{if(ac&&ac.state==='running'){opened=true;env.classList.add('gone');}else if(n>0)setTimeout(()=>check(n-1),150);};
+  check(4);
+  env.addEventListener('click',openCard);
+  env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
+  const unlock=()=>{if(playing&&ac&&ac.state!=='running')resume();};
+  for(const ev of ['pointerdown','touchstart','touchend','mousedown','keydown','click'])addEventListener(ev,unlock,true);
+  addEventListener('pointerdown',e=>{if(!reduce&&opened)burst(e.clientX,e.clientY,22);if(playing&&opened)chime();});
+}
+</script>
+</body>
+</html>
