@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상권의 크리스마스 카드</title>
+<meta name="claude:search" content="A pretty Korean Christmas greeting card on one screen. A lush evergreen wreath with a red velvet bow, red berries, pine cones and twinkling gold lights hangs on a deep green ground while snow falls. A music-box version of We Wish You a Merry Christmas plays in the background, and tapping scatters golden sparkles. Also known as a holiday wreath e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Great+Vibes&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#0f4a34;--card:#fffaf2;--ink:#2a2420;--soft:#6b5d52;--red:#b3122b;--green:#145c41;--gold:#c99a2e;--goldl:#f3cf6a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#1b6a4b 0%,var(--bg) 50%,#0a3324 100%);color:var(--ink);font:17px/1.7 "Gowun Dodum",sans-serif;overflow-x:clip;display:grid;place-items:center;padding:clamp(16px,4vw,48px)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;width:min(540px,100%);background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(201,154,46,.5);cursor:pointer;animation:in 1s ease-out both}
+main::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(201,154,46,.55);border-radius:14px;pointer-events:none}
+.scene{display:block;width:100%;height:auto;aspect-ratio:540/420}
+.text{padding:0 clamp(20px,6vw,48px) clamp(30px,6vw,46px);text-align:center;margin-top:-8px}
+.script{font:400 clamp(44px,10vw,62px)/1 "Great Vibes",cursive;color:var(--gold);margin:0 0 4px}
+h1{font:800 clamp(26px,6vw,34px)/1.15 "Nanum Myeongjo",serif;color:var(--red);margin:0 0 18px;letter-spacing:.02em}
+.to{margin:0 0 8px;color:var(--soft)}
+.msg{margin:0 auto 20px;max-width:24em}
+.from{margin:0;font:700 22px/1.2 "Nanum Myeongjo",serif;color:var(--green)}
+.hint{margin:14px 0 0;font-size:14px;color:#9a8a7c}
+#mus{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:14px;z-index:3;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--card);color:var(--red);font:700 16px/1 "Gowun Dodum",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+#mus:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+#mus svg{width:20px;height:20px}
+#mus.on svg{animation:nb 1.2s ease-in-out infinite alternate}
+.sway{animation:sway 4s ease-in-out infinite;transform-origin:270px 0}
+.tw{animation:tw 2.2s ease-in-out infinite}
+.ribbon{animation:rib 3s ease-in-out infinite;transform-box:fill-box}
+.ribL{transform-origin:100% 0}.ribR{transform-origin:0 0}
+@keyframes in{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes rib{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes nb{0%{transform:scale(1)}100%{transform:scale(1.2) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){main,.sway,.tw,.ribbon,#mus.on svg{animation:none}#fx{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="scene" viewBox="0 0 540 420" role="img" aria-label="빨간 리본과 금빛 전구가 달린 크리스마스 리스">
+    <defs>
+      <radialGradient id="glow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#fffaf2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7263d"/><stop offset="1" stop-color="#8f0c22"/></linearGradient>
+      <radialGradient id="berry" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff5a6e"/><stop offset="1" stop-color="#a50d24"/></radialGradient>
+    </defs>
+    <rect width="540" height="420" fill="#fffaf2"/>
+    <circle cx="270" cy="230" r="200" fill="url(#glow)"/>
+    <!-- hanging ribbon from top -->
+    <g class="sway">
+      <path d="M262 0 V90 M278 0 V90" stroke="#b3122b" stroke-width="7"/>
+      <g id="wreath"></g>
+      <g id="lights"></g>
+      <!-- pine cones -->
+      <g>
+        <ellipse cx="190" cy="318" rx="11" ry="15" fill="#7a4a2a" transform="rotate(-30 190 318)"/>
+        <ellipse cx="350" cy="318" rx="11" ry="15" fill="#7a4a2a" transform="rotate(30 350 318)"/>
+        <ellipse cx="170" cy="300" rx="9" ry="13" fill="#8d5a34" transform="rotate(-50 170 300)"/>
+        <path d="M182 312 l14 4 M184 322 l12 2 M342 312 l-14 4 M344 322 l-12 2" stroke="#5a3418" stroke-width="2"/>
+      </g>
+      <!-- bow -->
+      <g>
+        <g class="ribbon ribL"><path d="M262 122 C248 160 232 196 214 222 L232 226 L240 246 C252 210 262 170 268 128Z" fill="url(#bow)"/></g>
+        <g class="ribbon ribR" style="animation-delay:-1.5s"><path d="M278 122 C292 160 308 196 326 222 L308 226 L300 246 C288 210 278 170 272 128Z" fill="url(#bow)"/></g>
+        <path d="M268 112 C240 80 196 82 200 108 C204 132 248 128 268 118Z" fill="url(#bow)"/>
+        <path d="M272 112 C300 80 344 82 340 108 C336 132 292 128 272 118Z" fill="url(#bow)"/>
+        <path d="M216 102 C232 96 252 104 264 112" stroke="#ff6b7d" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+        <path d="M324 102 C308 96 288 104 276 112" stroke="#ff6b7d" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+        <rect x="256" y="100" width="28" height="28" rx="9" fill="#a50d24"/>
+        <rect x="260" y="104" width="10" height="6" rx="3" fill="#ff6b7d" opacity=".55"/>
+      </g>
+    </g>
+    <!-- stars -->
+    <g fill="#c99a2e">
+      <path class="tw" d="M70 80 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+      <path class="tw" style="animation-delay:.8s" d="M470 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+      <path class="tw" style="animation-delay:1.4s" d="M90 330 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+      <path class="tw" style="animation-delay:.4s" d="M455 320 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+    </g>
+  </svg>
+
+  <section class="text">
+    <p class="script">Merry Christmas</p>
+    <h1>메리 크리스마스</h1>
+    <p class="to">소중한 당신께</p>
+    <p class="msg">한 해 동안 곁에 있어 주셔서 고마워요.<br>따뜻한 불빛처럼 포근한 크리스마스 보내시고,<br>다가오는 새해에도 행복과 건강이<br>늘 함께하길 바랄게요.</p>
+    <p class="from">상권 드림</p>
+    <p class="hint">카드를 누르면 금빛 반짝이가 흩날려요</p>
+  </section>
+</main>
+<button id="mus" type="button" aria-pressed="true" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.8V5l12-2v12.5a3 3 0 1 1-2-2.8V7.3L9 8.8z" fill="currentColor"/></svg><span>음악 끄기</span></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // wreath: layered needle clusters around a ring, with berries
+  const cx0=270,cy0=236,R=118;let rnd=7;const r=()=>{rnd=(rnd*9301+49297)%233280;return rnd/233280;};
+  const greens=['#0d5a3c','#13704b','#1c8a5c','#2a9d6a','#0f6644'];
+  let w='';
+  for(let layer=0;layer<3;layer++){for(let i=0;i<64;i++){const a=i/64*Math.PI*2+layer*.05,rr=R+(r()-.5)*36,x=cx0+Math.cos(a)*rr,y=cy0+Math.sin(a)*rr,rot=a*180/Math.PI+90+(r()-.5)*60,len=22+r()*14;
+    w+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(len/2).toFixed(1)}" ry="${(5+r()*3).toFixed(1)}" fill="${greens[Math.floor(r()*greens.length)]}" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;}}
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.3,rr=R+(r()-.5)*24,x=cx0+Math.cos(a)*rr,y=cy0+Math.sin(a)*rr;
+    for(let k=0;k<3;k++){const bx=x+(k-1)*7,by=y+(k%2)*6;w+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5.5" fill="url(#berry)"/><circle cx="${(bx-1.6).toFixed(1)}" cy="${(by-1.8).toFixed(1)}" r="1.5" fill="#fff" opacity=".7"/>`;}}
+  document.getElementById('wreath').innerHTML=w;
+  let l='';for(let i=0;i<26;i++){const a=i/26*Math.PI*2,rr=R+((i%2)?16:-14),x=cx0+Math.cos(a)*rr,y=cy0+Math.sin(a)*rr;
+    l+=`<circle class="tw" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#f3cf6a" style="animation-delay:${((i*.37)%2.2).toFixed(2)}s"/>`;}
+  document.getElementById('lights').innerHTML=l;
+
+  // snow + sparkles
+  const cv=document.getElementById('fx'),c=cv.getContext('2d');let W=0,H=0;const S=[],P=[];
+  const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:-10,r:Math.random()*2.6+1,s:Math.random()*.5+.3,w:Math.random()*6.28});
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(130,W*H/10000));while(S.length<n)S.push(mk(true));S.length=n;};
+  const star=(x,y,s,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?s*.35:s;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}c.closePath();c.fill();};
+  const burst=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*4+1.5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,s:Math.random()*6+4,life:1,col:i%3?'#f3cf6a':'#ffffff'});}};
+  const tick=()=>{c.clearRect(0,0,W,H);
+    for(const f of S){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.5;if(f.y>H+10)Object.assign(f,mk(false));c.globalAlpha=.85;c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fillStyle='#fff';c.fill();}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.98;p.life-=.012;if(p.life<=0){P.splice(i,1);continue;}c.globalAlpha=p.life;star(p.x,p.y,p.s*p.life+1,p.col);}
+    requestAnimationFrame(tick);};
+  if(!reduce){const ro=new ResizeObserver(size);ro.observe(document.body);size();tick();}
+
+  // We Wish You a Merry Christmas (traditional, public domain), music-box arrangement
+  const N={D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,A2:110,B2:123.47,C3:130.81,D3:146.83,E3:164.81,G3:196};
+  const MEL=[['D4',1],['G4',1],['G4',.5],['A4',.5],['G4',.5],['Fs4',.5],['E4',1],['E4',1],
+             ['E4',1],['A4',1],['A4',.5],['B4',.5],['A4',.5],['G4',.5],['Fs4',1],['D4',1],
+             ['D4',1],['B4',1],['B4',.5],['C5',.5],['B4',.5],['A4',.5],['G4',1],['E4',1],
+             ['D4',.5],['D4',.5],['E4',1],['A4',1],['Fs4',1],['G4',2]];
+  const BARS=['G3','C3','C3','D3','B2','E3','C3','D3'];
+  const BEAT=.42,LEN=24;
+  let ac=null,master=null,playing=false,timer=null,next=0;
+  const box=(f,t,v)=>{for(const [m,g,d] of [[1,1,1.6],[2,.28,.7],[4,.08,.3]]){const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=f*m;
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*g,t+.005);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.05);}};
+  const pad=(f,t,d,v)=>{const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=f;
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.03);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.05);};
+  const loop=t0=>{let t=t0;for(const [n,b] of MEL){box(N[n],t,.2);t+=b*BEAT;}
+    BARS.forEach((n,i)=>{const tb=t0+i*3*BEAT,f=N[n];pad(f,tb,BEAT*2.6,.16);box(f*2,tb+BEAT,.05);box(f*3,tb+BEAT*2,.04);});};
+  const pump=()=>{while(next<ac.currentTime+1.5){loop(next);next+=LEN*BEAT;}};
+  const mb=document.getElementById('mus'),ml=mb.querySelector('span');
+  const setUI=()=>{mb.classList.toggle('on',playing);mb.setAttribute('aria-pressed',String(playing));ml.textContent=playing?'음악 끄기':'음악 켜기';};
+  const resume=()=>{const p=ac.resume();if(p&&p.catch)p.catch(()=>{});};
+  const start=()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+      master=ac.createGain();master.gain.value=.7;master.connect(ac.destination);resume();
+      next=ac.currentTime+.1;pump();timer=setInterval(pump,500);playing=true;setUI();}catch(err){playing=false;setUI();}};
+  const stop=()=>{playing=false;clearInterval(timer);if(ac&&master){const m=master;m.gain.setValueAtTime(m.gain.value,ac.currentTime);m.gain.linearRampToValueAtTime(0,ac.currentTime+.2);setTimeout(()=>{try{m.disconnect();}catch(e){}},400);master=null;}setUI();};
+  const chime=()=>{if(!ac||!master||ac.state!=='running')return;const t=ac.currentTime;[1174.66,1567.98,1975.53].forEach((f,i)=>box(f,t+i*.07,.06));};
+  mb.addEventListener('click',e=>{e.stopPropagation();playing?stop():start();});
+  mb.addEventListener('pointerdown',e=>e.stopPropagation());
+  // music is on by default; browsers hold the sound until the first tap or key press
+  start();
+  const unlock=()=>{if(playing&&ac&&ac.state!=='running')resume();};
+  for(const ev of ['pointerdown','touchstart','keydown','click'])addEventListener(ev,unlock,true);
+  addEventListener('pointerdown',e=>{if(!reduce)burst(e.clientX,e.clientY,26);if(playing)chime();});
+}
+</script>
+</body>
+</html>
