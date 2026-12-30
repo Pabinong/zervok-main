@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상권의 새해 인사 카드</title>
+<meta name="claude:search" content="A Korean New Year greeting card for 2027 on one screen. The sun rises over layered indigo mountains in a rose and gold dawn sky while golden fireworks burst, and a lucky pouch sways at the top. An original gayageum-style melody with soft bells plays in the background, and tapping scatters sparkles. It opens from a sealed envelope that starts the music. Also known as a New Year e-card or 새해 인사 카드.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Great+Vibes&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#141a3d;--card:#fffaf2;--ink:#2a2420;--soft:#6b5d52;--red:#c0283a;--navy:#232a5c;--gold:#c99a2e;--goldl:#f6cf6a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#2c3577 0%,var(--bg) 55%,#0b0f26 100%);color:var(--ink);font:17px/1.7 "Gowun Dodum",sans-serif;overflow-x:clip;display:grid;place-items:center;padding:clamp(16px,4vw,48px)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;width:min(540px,100%);background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(201,154,46,.5);cursor:pointer;animation:in 1s ease-out both}
+main::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(201,154,46,.55);border-radius:14px;pointer-events:none}
+.scene{display:block;width:100%;height:auto;aspect-ratio:540/400}
+.text{padding:clamp(18px,4vw,26px) clamp(20px,6vw,48px) clamp(30px,6vw,46px);text-align:center}
+.script{font:400 clamp(40px,9vw,56px)/1 "Great Vibes",cursive;color:var(--gold);margin:0 0 6px}
+h1{font:800 clamp(26px,6vw,34px)/1.2 "Nanum Myeongjo",serif;color:var(--red);margin:0 0 18px;letter-spacing:.02em}
+.to{margin:0 0 8px;color:var(--soft)}
+.msg{margin:0 auto 20px;max-width:24em}
+.from{margin:0;font:700 22px/1.2 "Nanum Myeongjo",serif;color:var(--navy)}
+.hint{margin:14px 0 0;font-size:14px;color:#9a8a7c}
+#mus{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:14px;z-index:3;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--card);color:var(--red);font:700 16px/1 "Gowun Dodum",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+#mus:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+#mus svg{width:20px;height:20px}
+#mus.on svg{animation:nb 1.2s ease-in-out infinite alternate}
+.sun{animation:rise 4s ease-out both}
+.rays{animation:spin 60s linear infinite;transform-origin:270px 300px}
+.pouch{animation:sway 3.6s ease-in-out infinite;transform-origin:452px 0}
+.cloud{animation:drift 14s ease-in-out infinite alternate}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes in{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rise{0%{transform:translateY(90px)}100%{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{0%{transform:translateX(-14px)}100%{transform:translateX(14px)}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes nb{0%{transform:scale(1)}100%{transform:scale(1.2) rotate(-8deg)}}
+#env{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#2c3577 0%,#141a3d 55%,#0b0f26 100%);cursor:pointer;transition:opacity .7s ease,visibility .7s}
+#env.gone{opacity:0;visibility:hidden}
+#env .box{display:grid;justify-items:center;gap:22px;text-align:center;color:#fffaf2}
+#env svg{width:min(300px,72vw);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+#env .flap{transition:transform .6s ease}
+#env.open .flap{transform:scaleY(-1)}
+#env b{font:700 20px/1.3 "Gowun Dodum",sans-serif;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:24px;background:#c0283a;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:pulse 1.6s ease-in-out infinite}
+#env small{font:15px/1.4 "Gowun Dodum",sans-serif;opacity:.85}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#env b,main,.sun,.rays,.pouch,.cloud,.tw,#mus.on svg{animation:none}#fx{display:none}}
+</style>
+</head>
+<body>
+<div id="env" role="button" tabindex="0" aria-label="카드 열기">
+  <div class="box">
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <rect x="10" y="40" width="280" height="150" rx="10" fill="#fffaf2"/>
+      <path d="M10 186 L150 100 L290 186" fill="#f3e9d6"/>
+      <path class="flap" d="M10 44 L150 130 L290 44 Z" fill="#efe2c8" style="transform-box:view-box;transform-origin:150px 44px"/>
+      <circle cx="150" cy="128" r="22" fill="#c0283a"/>
+      <circle cx="150" cy="128" r="9" fill="#f6cf6a"/>
+      <path d="M150 112v5M150 139v5M134 128h5M161 128h5M139 117l3.5 3.5M157.5 135.5l3.5 3.5M161 117l-3.5 3.5M142.5 135.5l-3.5 3.5" stroke="#f6cf6a" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <b>카드 열기</b>
+    <small>상권 님이 보낸 새해 인사 카드가 도착했어요</small>
+  </div>
+</div>
+<main>
+  <svg class="scene" viewBox="0 0 540 400" role="img" aria-label="산 너머로 해가 떠오르고 불꽃이 터지는 새해 아침">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e2560"/><stop offset=".45" stop-color="#7a3f86"/><stop offset=".72" stop-color="#e8707a"/><stop offset="1" stop-color="#f7c873"/>
+      </linearGradient>
+      <radialGradient id="sunG" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9a4a"/></radialGradient>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c0" stop-opacity=".85"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="bag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e23a4c"/><stop offset="1" stop-color="#9c1428"/></linearGradient>
+    </defs>
+    <rect width="540" height="400" fill="url(#sky)"/>
+    <g id="stars" fill="#fff"></g>
+    <g class="rays" opacity=".22" id="rays"></g>
+    <circle cx="270" cy="300" r="150" fill="url(#halo)"/>
+    <g class="sun"><circle cx="270" cy="300" r="70" fill="url(#sunG)"/></g>
+    <!-- clouds in a traditional curl shape -->
+    <g class="cloud" fill="#fff2e6" opacity=".9">
+      <path d="M60 210c0-14 20-20 30-10 6-14 32-14 36 4 14-2 22 14 10 22H64c-8 0-12-8-4-16z"/>
+      <path d="M78 214c6-6 14-4 16 2" stroke="#e8a0a0" stroke-width="2" fill="none"/>
+    </g>
+    <g class="cloud" fill="#fff2e6" opacity=".85" style="animation-delay:-7s">
+      <path d="M392 176c0-12 18-18 27-9 5-12 29-12 32 4 13-2 20 13 9 20H396c-7 0-11-7-4-15z"/>
+      <path d="M408 180c5-5 12-4 14 2" stroke="#e8a0a0" stroke-width="2" fill="none"/>
+    </g>
+    <!-- mountains -->
+    <path d="M0 300 L70 246 L120 272 L190 218 L250 268 L300 236 L360 278 L430 222 L490 262 L540 240 V400 H0Z" fill="#5a3f86" opacity=".85"/>
+    <path d="M0 330 L60 292 L130 318 L200 276 L270 322 L330 290 L400 324 L470 284 L540 312 V400 H0Z" fill="#37326f"/>
+    <path d="M0 362 L90 330 L170 352 L250 326 L330 356 L420 330 L540 352 V400 H0Z" fill="#1f2350"/>
+    <path d="M0 382 C120 368 200 392 280 378 C380 362 460 390 540 376 V400 H0Z" fill="#141a3d"/>
+    <!-- lucky pouch -->
+    <g class="pouch">
+      <path d="M452 0 V58" stroke="#f6cf6a" stroke-width="3"/>
+      <path d="M452 58 c-6 4-16 6-20 12 M452 58 c6 4 16 6 20 12" stroke="#f6cf6a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M430 72 C410 84 404 118 414 136 C424 152 480 152 490 136 C500 118 494 84 474 72 Z" fill="url(#bag)"/>
+      <path d="M428 74 h48" stroke="#f6cf6a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="452" cy="110" r="17" fill="#f6cf6a"/>
+      <text x="452" y="117" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-weight="800" font-size="20" fill="#9c1428">福</text>
+      <path d="M422 132 q30 14 60 0" stroke="#f6cf6a" stroke-width="2" fill="none" opacity=".7"/>
+    </g>
+    <text x="270" y="132" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-weight="800" font-size="64" fill="#fff6dc" letter-spacing="6" opacity=".95">2027</text>
+  </svg>
+
+  <section class="text">
+    <p class="script">Happy New Year</p>
+    <h1>새해 복 많이 받으세요</h1>
+    <p class="to">소중한 당신께</p>
+    <p class="msg">지난 한 해 함께해 주셔서 정말 고마웠어요.<br>새해에는 떠오르는 해처럼 밝은 일만 가득하고,<br>건강과 웃음이 늘 곁에 머물기를<br>진심으로 바랄게요.</p>
+    <p class="from">상권 드림</p>
+    <p class="hint">카드를 누르면 금빛 불꽃이 터져요</p>
+  </section>
+</main>
+<button id="mus" type="button" aria-pressed="true" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.8V5l12-2v12.5a3 3 0 1 1-2-2.8V7.3L9 8.8z" fill="currentColor"/></svg><span>음악 끄기</span></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rnd=11;const r=()=>{rnd=(rnd*9301+49297)%233280;return rnd/233280;};
+  // stars in the upper sky
+  let s='';for(let i=0;i<34;i++){const x=r()*540,y=r()*150,rad=(r()*1.4+.6).toFixed(1);
+    s+=`<circle class="tw" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad}" style="animation-delay:${(r()*2.4).toFixed(2)}s" opacity=".9"/>`;}
+  document.getElementById('stars').innerHTML=s;
+  // sun rays
+  let ry='';for(let i=0;i<18;i++){const a=i/18*360;ry+=`<path d="M270 300 L262 60 L278 60Z" fill="#fff4d0" transform="rotate(${a} 270 300)"/>`;}
+  document.getElementById('rays').innerHTML=ry;
+
+  // fireworks + sparkles
+  const cv=document.getElementById('fx'),c=cv.getContext('2d');let W=0,H=0;const P=[];
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);};
+  const cols=['#f6cf6a','#ffffff','#ff7a8a','#ffd9a0','#9fd3ff'];
+  const burst=(x,y,n,spd)=>{const base=cols[Math.floor(Math.random()*cols.length)];for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.2,v=(Math.random()*.4+.8)*(spd||3.6);
+    P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:Math.random()*2+1.6,life:1,col:i%4?base:'#fff'});}};
+  const tick=()=>{c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.975;p.vy*=.975;p.life-=.011;if(p.life<=0){P.splice(i,1);continue;}
+      c.globalAlpha=p.life;c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.s*(.5+p.life*.6),0,6.283);c.fill();}
+    requestAnimationFrame(tick);};
+  let auto=null;
+  const sky=()=>{burst(W*(.12+Math.random()*.76),H*(.08+Math.random()*.3),48+Math.floor(Math.random()*24));};
+  if(!reduce){const ro=new ResizeObserver(size);ro.observe(document.body);size();tick();}
+
+  // original melody (written for this card), gayageum-like plucks with soft bells
+  const N={G3:196,A3:220,B3:246.94,C3:130.81,D3:146.83,E3:164.81,G2:98,D4:293.66,E4:329.63,G4:392,A4:440,B4:493.88,D5:587.33,E5:659.25,G5:783.99};
+  const MEL=[['D5',1],['E5',.5],['D5',.5],['B4',1],['A4',1],
+             ['G4',1],['A4',.5],['B4',.5],['D5',2],
+             ['E5',1],['G5',.5],['E5',.5],['D5',1],['B4',1],
+             ['A4',1],['B4',.5],['A4',.5],['G4',2],
+             ['B4',1],['D5',1],['E5',1],['D5',.5],['E5',.5],
+             ['G5',2],['E5',1],['D5',1],
+             ['B4',1],['D5',.5],['B4',.5],['A4',1],['G4',1],
+             ['A4',1],['D5',1],['G4',2]];
+  const BARS=['G2','D3','C3','G2','E3','C3','D3','G2'];
+  const BEAT=.46,LEN=32;
+  let ac=null,master=null,playing=false,timer=null,next=0;
+  const pluck=(f,t,v,d)=>{d=d||1.4;const f1=ac.createBiquadFilter();f1.type='lowpass';f1.Q.value=2;
+    f1.frequency.setValueAtTime(f*8,t);f1.frequency.exponentialRampToValueAtTime(f*1.5,t+d*.6);
+    const e=ac.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.004);e.gain.exponentialRampToValueAtTime(.0001,t+d);
+    for(const [type,m,g] of [['sawtooth',1,.5],['triangle',1.002,1],['sine',2,.25]]){const o=ac.createOscillator(),og=ac.createGain();o.type=type;o.frequency.setValueAtTime(f*m*1.012,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.08);
+      og.gain.value=g;o.connect(og).connect(f1);o.start(t);o.stop(t+d+.05);}
+    f1.connect(e).connect(master);};
+  const bell=(f,t,v)=>{for(const [m,g,d] of [[1,1,2.4],[2.76,.35,1.2],[5.4,.12,.6]]){const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=f*m;
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.05);}};
+  const pad=(f,t,d,v)=>{const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=f;
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.25);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(master);o.start(t);o.stop(t+d+.05);};
+  const loop=t0=>{let t=t0;for(const [n,b] of MEL){pluck(N[n],t,.2,b>=2?2.2:1.4);t+=b*BEAT;}
+    BARS.forEach((n,i)=>{const tb=t0+i*4*BEAT,f=N[n];pad(f*2,tb,BEAT*4.2,.09);pluck(f,tb,.12,2);pluck(f*1.5,tb+BEAT*2,.07,1.6);if(i%2===0)bell(f*8,tb,.035);});};
+  const pump=()=>{while(next<ac.currentTime+1.5){loop(next);next+=LEN*BEAT;}};
+  const mb=document.getElementById('mus'),ml=mb.querySelector('span');
+  const setUI=()=>{mb.classList.toggle('on',playing);mb.setAttribute('aria-pressed',String(playing));ml.textContent=playing?'음악 끄기':'음악 켜기';};
+  const resume=()=>{const p=ac.resume();if(p&&p.catch)p.catch(()=>{});};
+  const start=()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+      master=ac.createGain();master.gain.value=.75;master.connect(ac.destination);resume();
+      next=ac.currentTime+.1;pump();timer=setInterval(pump,500);playing=true;setUI();}catch(err){playing=false;setUI();}};
+  const stop=()=>{playing=false;clearInterval(timer);if(ac&&master){const m=master;m.gain.setValueAtTime(m.gain.value,ac.currentTime);m.gain.linearRampToValueAtTime(0,ac.currentTime+.2);setTimeout(()=>{try{m.disconnect();}catch(e){}},400);master=null;}setUI();};
+  const chime=()=>{if(!ac||!master||ac.state!=='running')return;const t=ac.currentTime;[1174.66,1567.98,1975.53].forEach((f,i)=>bell(f,t+i*.07,.05));};
+  mb.addEventListener('click',e=>{e.stopPropagation();playing?stop():start();});
+  mb.addEventListener('pointerdown',e=>e.stopPropagation());
+  // fireworks keep going once the card is open
+  const showtime=()=>{if(reduce||auto)return;setTimeout(()=>{sky();setTimeout(sky,350);},500);auto=setInterval(()=>{if(!document.hidden)sky();},1700);};
+  // music starts as the page loads; if the browser blocks sound until a tap,
+  // the envelope stays up so that opening the card is that tap
+  const env=document.getElementById('env');
+  let opened=false;
+  const openCard=()=>{if(opened)return;opened=true;if(playing&&ac&&ac.state!=='running')resume();if(!playing)start();
+    env.classList.add('open');setTimeout(()=>env.classList.add('gone'),reduce?0:450);showtime();};
+  start();
+  const check=n=>{if(ac&&ac.state==='running'){opened=true;env.classList.add('gone');showtime();}else if(n>0)setTimeout(()=>check(n-1),150);};
+  check(4);
+  env.addEventListener('click',openCard);
+  env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
+  const unlock=()=>{if(playing&&ac&&ac.state!=='running')resume();};
+  for(const ev of ['pointerdown','touchstart','touchend','mousedown','keydown','click'])addEventListener(ev,unlock,true);
+  addEventListener('pointerdown',e=>{if(!reduce)burst(e.clientX,e.clientY,30,3);if(playing)chime();});
+}
+</script>
+</body>
+</html>
