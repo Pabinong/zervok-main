@@ -13,24 +13,28 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#3563c4 0%,var(--bg) 55%,#0c1a42 100%);color:var(--ink);font:17px/1.7 "Gowun Dodum",sans-serif;overflow-x:clip;display:grid;place-items:center;padding:clamp(16px,4vw,48px)}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#3563c4 0%,var(--bg) 55%,#0c1a42 100%);color:var(--ink);font:17px/1.7 "Gowun Dodum",sans-serif;overflow-x:clip;display:grid;place-items:center;padding:clamp(10px,3vw,32px)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 main{position:relative;z-index:1;width:min(560px,100%);background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);animation:in 1s ease-out both}
-.scene{display:block;width:100%;height:auto;aspect-ratio:560/400;cursor:pointer}
-.text{padding:clamp(18px,4vw,28px) clamp(20px,6vw,48px) 8px;text-align:center}
-.script{font:700 clamp(32px,8vw,46px)/1.1 "Dancing Script",cursive;color:var(--coral);margin:0 0 6px}
-h1{font:400 clamp(30px,7vw,40px)/1.15 "Jua",sans-serif;color:var(--blue);margin:0 0 18px}
-.msg{margin:0 auto 18px;max-width:25em}
+.scene{display:block;width:100%;height:auto;aspect-ratio:560/320;cursor:pointer}
+.text{padding:clamp(12px,3vw,20px) clamp(18px,5vw,40px) 4px;text-align:center}
+.script{font:700 clamp(28px,7vw,40px)/1.1 "Dancing Script",cursive;color:var(--coral);margin:0 0 2px}
+h1{font:400 clamp(28px,6.5vw,36px)/1.15 "Jua",sans-serif;color:var(--blue);margin:0 0 10px}
+.msg{margin:0 auto 10px;max-width:27em;font-size:16px;line-height:1.65}
 .msg b{color:var(--coral);font-weight:400}
-.from{margin:0;font:400 24px/1.2 "Jua",sans-serif;color:var(--ink)}
-.game{margin:26px clamp(14px,4vw,28px) clamp(18px,4vw,28px);border-radius:18px;background:#eaf4ff;overflow:hidden}
+.from{margin:0;font:400 22px/1.2 "Jua",sans-serif;color:var(--ink)}
+.peek{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#eaf4ff;color:var(--blue);font:400 17px/1 "Jua",sans-serif;cursor:pointer;animation:bob 1.4s ease-in-out infinite}
+.peek:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.game{margin:14px clamp(12px,4vw,28px) clamp(18px,4vw,28px);border-radius:18px;background:#eaf4ff;overflow:hidden}
 .game h2{margin:0;padding:14px 18px 4px;font:400 22px/1.3 "Jua",sans-serif;color:var(--blue);text-align:center}
 .game .how{margin:0;padding:0 18px 10px;font-size:15px;color:var(--soft);text-align:center}
 .stage{position:relative}
 #game{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;background:linear-gradient(#bfe0ff,#fff3e2)}
 .hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font:400 18px/1 "Jua",sans-serif;color:var(--blue)}
 .hud span{background:rgba(255,255,255,.85);padding:8px 12px;border-radius:14px}
-.over{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:20px;text-align:center;background:rgba(234,244,255,.72);transition:opacity .3s}
+.over{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;padding:20px;text-align:center;background:rgba(234,244,255,.45);transition:opacity .3s;pointer-events:none}
+.over .btn{pointer-events:auto}
 .over.hide{opacity:0;pointer-events:none}
 .over p{margin:0;font:400 clamp(19px,5vw,24px)/1.4 "Jua",sans-serif;color:var(--blue)}
 .over small{font-size:15px;color:var(--soft)}
@@ -62,7 +66,7 @@ h1{font:400 clamp(30px,7vw,40px)/1.15 "Jua",sans-serif;color:var(--blue);margin:
 #env b{font:400 22px/1 "Jua",sans-serif;display:flex;align-items:center;min-height:50px;padding:0 28px;border-radius:25px;background:var(--coral);box-shadow:0 8px 20px rgba(0,0,0,.3);animation:pulse 1.6s ease-in-out infinite}
 #env small{font:16px/1.4 "Gowun Dodum",sans-serif;opacity:.9}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@media (prefers-reduced-motion:reduce){#env b,main,.sun,.rays,.bal1,.bal2,.bird,.tw,#mus.on svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.peek,#env b,main,.sun,.rays,.bal1,.bal2,.bird,.tw,#mus.on svg{animation:none}}
 </style>
 </head>
 <body>
@@ -81,7 +85,7 @@ h1{font:400 clamp(30px,7vw,40px)/1.15 "Jua",sans-serif;color:var(--blue);margin:
   </div>
 </div>
 <main>
-  <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="초록 언덕 너머로 해가 떠오르고 열기구가 하늘로 올라가는 새해 아침">
+  <svg class="scene" viewBox="0 0 560 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="초록 언덕 너머로 해가 떠오르고 열기구가 하늘로 올라가는 새해 아침">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#2b4c9b"/><stop offset=".4" stop-color="#6f8fe0"/><stop offset=".68" stop-color="#ffb8a0"/><stop offset="1" stop-color="#ffe08a"/>
@@ -94,11 +98,11 @@ h1{font:400 clamp(30px,7vw,40px)/1.15 "Jua",sans-serif;color:var(--blue);margin:
     <g class="rays" opacity=".25" id="rays"></g>
     <circle cx="280" cy="300" r="160" fill="url(#halo)"/>
     <g class="sun"><circle cx="280" cy="300" r="72" fill="url(#sunG)"/></g>
-    <text x="280" y="120" text-anchor="middle" font-family="Jua,sans-serif" font-size="70" fill="#ffffff" opacity=".95" letter-spacing="4">2027</text>
+    <text x="280" y="150" text-anchor="middle" font-family="Jua,sans-serif" font-size="70" fill="#ffffff" opacity=".95" letter-spacing="4">2027</text>
     <!-- birds -->
-    <g class="bird" stroke="#2b3f7a" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <g transform="translate(0 20)"><g class="bird" stroke="#2b3f7a" stroke-width="2.4" fill="none" stroke-linecap="round">
       <path d="M150 170q8-8 16 0q8-8 16 0"/><path d="M186 152q6-6 12 0q6-6 12 0"/><path d="M168 138q5-5 10 0q5-5 10 0"/>
-    </g>
+    </g></g>
     <!-- hot-air balloon 1 -->
     <g class="bal1">
       <path d="M90 120c-28 0-42 22-42 42 0 22 22 38 34 48h16c12-10 34-26 34-48 0-20-14-42-42-42z" fill="#ff6f4f"/>
@@ -107,12 +111,12 @@ h1{font:400 clamp(30px,7vw,40px)/1.15 "Jua",sans-serif;color:var(--blue);margin:
       <rect x="82" y="222" width="16" height="12" rx="2" fill="#a0683a"/>
     </g>
     <!-- hot-air balloon 2 -->
-    <g class="bal2">
+    <g transform="translate(0 50)"><g class="bal2">
       <path d="M470 60c-20 0-30 16-30 30 0 16 16 27 24 34h12c8-7 24-18 24-34 0-14-10-30-30-30z" fill="#3aa68a"/>
       <path d="M470 60c-7 0-11 16-11 30 0 16 6 27 7 34h8c1-7 7-18 7-34 0-14-4-30-11-30z" fill="#ffffff"/>
       <path d="M464 124l1 8M476 124l-1 8" stroke="#6b4a2a" stroke-width="1.3"/>
       <rect x="464" y="132" width="12" height="9" rx="2" fill="#a0683a"/>
-    </g>
+    </g></g>
     <!-- hills -->
     <path d="M0 310 C80 270 160 290 240 300 C320 310 400 262 560 286 V400 H0Z" fill="#8fd0a8"/>
     <path d="M0 340 C100 310 180 330 280 336 C380 342 460 304 560 322 V400 H0Z" fill="#4fb08a"/>
@@ -125,13 +129,14 @@ h1{font:400 clamp(30px,7vw,40px)/1.15 "Jua",sans-serif;color:var(--blue);margin:
   <section class="text">
     <p class="script">Happy New Year</p>
     <h1>새해 복 많이 받으세요</h1>
-    <p class="msg">2026년 한 해 정말 수고 많으셨습니다.<br>열심히 달려오신 날들이 모여<br>든든하고 멋진 마무리가 되었네요.<br><br>다가오는 2027년에는 아침 햇살처럼<br><b>밝은 희망</b>이 가득하고,<br>바라시는 일마다 기쁜 소식이 이어지길<br>진심으로 응원합니다.</p>
+    <p class="msg">2026년 한 해 정말 수고 많으셨습니다.<br>열심히 달려오신 날들이 모여 멋진 마무리가 되었네요.<br>2027년에는 아침 햇살처럼 <b>밝은 희망</b>이 가득하고,<br>바라시는 일마다 기쁜 소식이 이어지길 응원합니다.</p>
     <p class="from">완수 드림</p>
+    <button class="peek" id="peek" type="button">아래에서 희망 풍선 게임을 해 보세요 ↓</button>
   </section>
 
-  <section class="game" aria-label="희망 풍선 게임">
+  <section class="game" id="gamebox" aria-label="희망 풍선 게임">
     <h2>희망 풍선 터뜨리기</h2>
-    <p class="how">30초 동안 올라오는 소망 풍선을 눌러 보세요. 금빛 별 풍선은 3점이에요.</p>
+    <p class="how">풍선을 누르면 바로 시작돼요. 30초 동안 소망 풍선을 터뜨리고, 금빛 별 풍선은 3점이에요.</p>
     <div class="stage">
       <canvas id="game" aria-label="소망 풍선이 아래에서 위로 떠오르는 게임 화면"></canvas>
       <div class="hud" aria-live="polite"><span id="score">희망 0</span><span id="time">30초</span></div>
@@ -260,15 +265,17 @@ h1{font:400 clamp(30px,7vw,40px)/1.15 "Jua",sans-serif;color:var(--blue);margin:
     otext.textContent=score>=30?`희망 ${score}개! 2027년은 최고의 한 해가 될 거예요`:score>=18?`희망 ${score}개! 밝은 새해가 기다리고 있어요`:`희망 ${score}개를 모았어요. 새해엔 더 많은 희망이 찾아올 거예요`;
     showBest();play.textContent='다시 하기';over.classList.remove('hide');
     const rc=gc.getBoundingClientRect();for(let i=0;i<4;i++)setTimeout(()=>fire(rc.left+rc.width*(.2+Math.random()*.6),rc.top+rc.height*(.2+Math.random()*.4),46),i*300);};
-  play.addEventListener('click',()=>{ensure();B=B.filter(b=>!b.live);score=0;combo=0;state='play';t0=performance.now();spawnAt=0;over.classList.add('hide');scoreEl.textContent='희망 0';timeEl.textContent=DUR+'초';});
-  gc.addEventListener('pointerdown',e=>{if(state!=='play')return;e.preventDefault();const rc=gc.getBoundingClientRect(),px=e.clientX-rc.left,py=e.clientY-rc.top;
-    for(let i=B.length-1;i>=0;i--){const b=B[i];if(!b.live)continue;const dx=px-(b.x+Math.sin(b.ph)*6),dy=py-b.y;if(dx*dx+dy*dy<(b.r*1.25)**2){score+=b.gold?3:1;pop(b,combo++);B.splice(i,1);scoreEl.textContent='희망 '+score;return;}}
+  const begin=()=>{ensure();score=0;combo=0;state='play';t0=performance.now();spawnAt=0;over.classList.add('hide');scoreEl.textContent='희망 0';timeEl.textContent=DUR+'초';for(const b of B)b.live=true;};
+  play.addEventListener('click',begin);
+  document.getElementById('peek').addEventListener('click',()=>document.getElementById('gamebox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
+  gc.addEventListener('pointerdown',e=>{e.preventDefault();const rc=gc.getBoundingClientRect(),px=e.clientX-rc.left,py=e.clientY-rc.top;
+    for(let i=B.length-1;i>=0;i--){const b=B[i];const dx=px-(b.x+Math.sin(b.ph)*6),dy=py-b.y;if(dx*dx+dy*dy<(b.r*1.35)**2){if(state==='ready')begin();if(state==='play'){score+=b.gold?3:1;scoreEl.textContent='희망 '+score;}pop(b,combo++);B.splice(i,1);return;}}
     combo=0;});
   const gtick=now=>{const dt=Math.min(50,now-(last||now))/16.7;last=now;
     g.clearRect(0,0,GW,GH);
     if(state==='play'){const left=DUR-(now-t0)/1000;if(left<=0){timeEl.textContent='0초';end();}else{timeEl.textContent=Math.ceil(left)+'초';
       if(now>spawnAt){spawn(true);spawnAt=now+Math.max(260,620-(now-t0)/1000*12);}}}
-    else if(now>spawnAt){spawn(false);spawnAt=now+1300;}
+    else if(now>spawnAt){spawn(false);spawnAt=now+(B.length<2?500:1100);}
     for(let i=B.length-1;i>=0;i--){const b=B[i];b.y-=b.vy*dt;b.ph+=.03*dt;if(b.y<-b.r*2.5){B.splice(i,1);continue;}drawBalloon(b);}
     for(let i=FX.length-1;i>=0;i--){const p=FX[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.08*dt;p.life-=.03*dt;if(p.life<=0){FX.splice(i,1);continue;}g.globalAlpha=p.life;g.fillStyle=p.col;g.beginPath();g.arc(p.x,p.y,3,0,6.283);g.fill();}
     for(let i=TX.length-1;i>=0;i--){const tx=TX[i];tx.y-=.8*dt;tx.life-=.02*dt;if(tx.life<=0){TX.splice(i,1);continue;}g.globalAlpha=tx.life;g.fillStyle='#2b4c9b';g.font='20px Jua, sans-serif';g.textAlign='center';g.fillText(tx.txt,tx.x,tx.y);}
